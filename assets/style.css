@@ -149,6 +149,8 @@ nav a{white-space:nowrap}
 .care,.etiquette{background:var(--cream)}
 .care,.questions,.etiquette{padding-block:clamp(48px,6vw,92px)}
 .care h2,.etiquette h2{margin:18px 0 32px}
+.care .ktip{max-width:70ch}
+@media(min-width:741px){.care .tiles{grid-template-columns:1fr 1fr;gap:32px 5vw}}
 .care .tiles>div{border-top:1px solid #bfa473;padding-top:22px}
 .care .tiles h3{display:block;font-size:clamp(23px,2vw,32px);margin:0}
 .questions{display:grid;grid-template-columns:1fr 1.65fr;gap:5vw}
