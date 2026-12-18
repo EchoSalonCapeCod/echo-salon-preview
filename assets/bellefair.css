@@ -1,0 +1,18 @@
+/* Echo Salon — Bellefair. License in Bellefair-OFL.txt */
+@font-face{font-family:Bellefair;src:url("bellefair.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+:root{--display:Bellefair,Georgia,"Times New Roman",serif}
+h1,h2,h3,.hero h1,.hero h1 em,.extension-intro h2,.split h2,h2 em,nav a,.button,.subtle,.text,footer strong,.questions summary,.folio summary{
+ font-family:var(--display);font-weight:400;letter-spacing:normal
+}
+.hero h1{line-height:1.01}
+.hero h1 em,h2 em{font-style:normal}
+nav a{font-size:clamp(15px,1.1vw,18px);letter-spacing:.045em}
+.button,.subtle,.text,footer strong{font-size:16px;letter-spacing:.06em;line-height:1.25}
+.button{font-size:17px;letter-spacing:.015em;text-transform:none}
+.tiles h3,.folio figcaption h3{letter-spacing:.035em;text-transform:uppercase}
+.questions summary,.folio summary{font-size:clamp(21px,1.65vw,28px)}
+@media(min-width:1001px) and (max-width:1190px){nav a{font-size:14px;letter-spacing:.015em}}
+@media(max-width:1000px){nav a{font-size:18px}}
+@media(max-width:660px){header .button,.actions .button{font-size:16px;letter-spacing:normal}.actions .subtle{font-size:14px;letter-spacing:.035em}.tiles h3{font-size:22px}}
+@media(max-width:480px){.hero small{letter-spacing:.125em;gap:10px;text-wrap:balance}.hero small:before{width:20px}}
+@media(max-width:365px){.hero small:before{display:none}.hero small{letter-spacing:.08em}}
