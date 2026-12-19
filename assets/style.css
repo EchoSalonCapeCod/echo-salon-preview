@@ -176,20 +176,6 @@ footer .policies{justify-content:start;border-top:1px solid #ffffff35;margin-top
 footer .social,.social{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 26px;margin-top:30px}
 .social a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .social a:hover{text-decoration:underline;text-underline-offset:5px}
-.ig-controls{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:24px;color:var(--deep)}
-.ig-controls button{cursor:pointer;font:inherit;color:inherit;min-width:46px;height:46px;border:1px solid var(--deep);border-radius:28px;background:transparent;padding:0 13px}
-.ig-controls button:hover{background:var(--deep);color:white}
-.ig-controls span{font:13px var(--sans);letter-spacing:.14em}
-#looks .ig-active{display:block;touch-action:pan-y pinch-zoom}
-.ig-active a{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);color:white;align-items:center}
-#looks .ig-active img{height:clamp(360px,41vw,570px);width:100%;object-fit:cover}
-#looks .ig-active h3{display:block;margin:0;padding:8%;font-size:clamp(30px,4vw,62px);color:white}
-.ig-active h3:before,.ig-active h3:after{display:block;font:12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
-.ig-active h3:before{content:"Hair by Silvania Bricklin";margin-bottom:24px}
-.ig-active h3:after{content:"View on Instagram ↗";margin-top:32px}
-.ig-active h3 svg{display:none}
-@media(max-width:700px){.ig-active a{display:block}#looks .ig-active img{height:auto;aspect-ratio:4/5}.ig-active h3:before{display:none}.ig-active h3:after{margin-top:12px}}
-@media(prefers-reduced-motion:no-preference){.ig-active a:not([hidden]){animation:igfade .45s ease-out}@keyframes igfade{from{opacity:.6}to{opacity:1}}}
 
 .travel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:32px;padding-bottom:var(--pad)}.travel h2{grid-column:1/-1}.travel a,.local-link a{color:var(--deep);text-decoration:underline;text-underline-offset:4px}.local-link{margin-top:32px}.travel p{margin-top:14px}
 .specialty img[src$="9478.webp"]{aspect-ratio:3/4;height:auto;max-height:none;max-width:490px;justify-self:center;filter:none}
@@ -201,3 +187,8 @@ footer .social,.social{display:flex;flex-wrap:wrap;align-items:center;justify-co
 @media(min-width:901px){.folio details .collection figure:last-child:nth-child(3n+1){grid-column:2}}
 .salon-life p{max-width:60ch}
 @media(max-width:660px){.specialty img[src$="9478.webp"]{max-width:min(100%,360px)}}
+#looks .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3vw,20px)}
+#looks .feed a{display:block;position:relative;overflow:hidden}
+#looks .feed img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:none}
+#looks .feed span{position:absolute;bottom:10px;right:10px;color:white;background:#131c1cbb;padding:4px 10px;font-size:13px}
+@media(max-width:660px){#looks .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}

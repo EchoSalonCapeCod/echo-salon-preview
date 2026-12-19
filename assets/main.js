@@ -31,33 +31,39 @@ if(slides.length){
 nav.addEventListener('click',e=>{if(e.target.closest('a'))show(false)})
 
 ;(()=>{
- const cards=document.querySelector('#looks .tiles'),bar=document.querySelector('.ig-controls')
- if(!cards||!bar)return
- const items=[...cards.children], [back,pause,next]=bar.querySelectorAll('button')
- const media=matchMedia('(prefers-reduced-motion: reduce)')
- let i=0,playing=!media.matches,hover=false,start,timer
- function schedule(){
-  clearInterval(timer)
-  pause.textContent=playing?'Pause':'Play'
-  if(playing&&!hover&&!document.hidden)timer=setInterval(()=>move(1),6500)
+ const section=document.querySelector('#looks')
+ if(!section)return
+ async function load(){
+  const signal=AbortSignal.timeout(12000)
+  const response=await fetch('https://feeds.behold.so/YiDO5jzuQybemiNQ891m',{signal,credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!response.ok)return
+  const {posts}=await response.json()
+  const grid=document.createElement('div')
+  grid.className='feed'
+  for(const post of posts.slice(0,6)){
+   const src=post.sizes?.medium?.mediaUrl
+   if(!/^https:\/\/(?:[\w-]+\.)*behold\.pictures\//i.test(src)||
+      !/^https:\/\/(?:www\.)?instagram\.com\/(?:p|reel|tv)\/[\w-]+\/?$/.test(post.permalink))continue
+   const link=document.createElement('a'),img=new Image()
+   link.href=post.permalink
+   img.referrerPolicy='no-referrer'
+   img.alt='Echo Salon on Instagram: '+(post.prunedCaption||post.caption||post.permalink).slice(0,110)
+   img.src=src
+   link.append(img)
+   if(post.mediaType==='VIDEO'){
+    const badge=document.createElement('span')
+    badge.textContent='▶ Reel'
+    link.append(badge)
+   }
+   grid.append(link)
+  }
+  await Promise.all([...grid.querySelectorAll('img')].map(img=>img.decode().catch(()=>img.parentNode.remove())))
+  if(grid.childElementCount)section.querySelector('.tiles').replaceWith(grid)
  }
- function move(step){
-  i=(i+step+items.length)%items.length
-  items.forEach((a,j)=>a.hidden=i!==j)
-  bar.querySelector('span').textContent=(i+1)+' / '+items.length
- }
- function manual(step){playing=false;move(step);schedule()}
- cards.classList.add('ig-active')
- bar.hidden=false
- back.onclick=()=>manual(-1)
- next.onclick=()=>manual(1)
- pause.onclick=()=>{playing=!playing;schedule()}
- cards.onmouseenter=()=>{hover=true;schedule()}
- cards.onmouseleave=()=>{hover=false;schedule()}
- cards.onfocusin=()=>manual(0)
- cards.ontouchstart=e=>{start=e.touches[0].clientX}
- cards.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>48)manual(dx<0?1:-1)}
- media.addEventListener('change',()=>{if(media.matches)manual(0)})
- document.addEventListener('visibilitychange',schedule)
- move(0);schedule()
+ const start=()=>load().catch(()=>{}) // Keep local links if Behold is unavailable.
+ if(!('IntersectionObserver' in window))return start()
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}
+ },{rootMargin:'450px'})
+ observer.observe(section)
 })()
