@@ -192,3 +192,8 @@ footer .social,.social{display:flex;flex-wrap:wrap;align-items:center;justify-co
 #looks .feed img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:none}
 #looks .feed span{position:absolute;bottom:10px;right:10px;color:white;background:#131c1cbb;padding:4px 10px;font-size:13px}
 @media(max-width:660px){#looks .feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px){.services .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.services .tiles img{aspect-ratio:1.38;object-position:center 42%}}
+.manicures{display:flex;align-items:center;justify-content:center;gap:clamp(26px,5vw,76px);border-top:1px solid var(--line);padding-block:clamp(36px,5vw,72px)}
+.manicures img{width:clamp(155px,20vw,250px);height:auto;flex:none}
+.manicures div{max-width:53ch}.manicures h2{font-size:clamp(34px,3.4vw,52px);margin:12px 0}.manicures p{margin:0 0 16px}
+@media(max-width:600px){.manicures{flex-direction:column;align-items:flex-start}.manicures img{width:160px}}
