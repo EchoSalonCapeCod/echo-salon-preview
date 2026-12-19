@@ -178,7 +178,7 @@ footer .social,.social{display:flex;flex-wrap:wrap;align-items:center;justify-co
 .social a:hover{text-decoration:underline;text-underline-offset:5px}
 
 .travel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:32px;padding-bottom:var(--pad)}.travel h2{grid-column:1/-1}.travel a,.local-link a{color:var(--deep);text-decoration:underline;text-underline-offset:4px}.local-link{margin-top:32px}.travel p{margin-top:14px}
-.specialty img[src$="9478.webp"]{aspect-ratio:3/4;height:auto;max-height:none;max-width:490px;justify-self:center;filter:none}
+.specialty img.extension-photo{aspect-ratio:3/4;height:auto;max-height:none;max-width:490px;justify-self:center;filter:none}
 .care .transformation{display:inline-block;color:var(--jade);text-underline-offset:5px;text-decoration:underline;margin-bottom:10px}
 .method{display:grid;grid-template-columns:1fr 1fr;gap:36px 7vw}
 .method h2{font-size:clamp(34px,3.2vw,53px)}
@@ -186,7 +186,7 @@ footer .social,.social{display:flex;flex-wrap:wrap;align-items:center;justify-co
 @media(max-width:740px){.method{grid-template-columns:1fr}}
 @media(min-width:901px){.folio details .collection figure:last-child:nth-child(3n+1){grid-column:2}}
 .salon-life p{max-width:60ch}
-@media(max-width:660px){.specialty img[src$="9478.webp"]{max-width:min(100%,360px)}}
+@media(max-width:660px){.specialty img.extension-photo{max-width:min(100%,360px)}}
 #looks .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3vw,20px)}
 #looks .feed a{display:block;position:relative;overflow:hidden}
 #looks .feed img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:none}
